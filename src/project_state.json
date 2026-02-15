@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a social media app.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-first-run-onboarding-flow-that-creates-updates-the-signed-in-user-s-profile-display-name-username-handle-optional-bio-optional-avatar-selection",
+      "title": "Implement Internet Identity sign-in and a first-run onboarding flow that creates/updates the signed-in user’s profile (display name, username/handle, optional bio, optional avatar selection).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-posting-allow-signed-in-users-to-create-text-posts-with-optional-image-attachment-via-url-field-for-mvp-and-delete-their-own-posts",
+      "title": "Add posting: allow signed-in users to create text posts (with optional image attachment via URL field for MVP), and delete their own posts.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-home-feed-ui-that-lists-posts-in-reverse-chronological-order-with-basic-pagination-load-more-and-pull-to-refresh-reload-behavior",
+      "title": "Implement a home feed UI that lists posts in reverse chronological order with basic pagination (load more) and pull-to-refresh/reload behavior.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-post-interactions-like-unlike-and-comment-creation-listing-per-post",
+      "title": "Add post interactions: like/unlike and comment creation/listing per post.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-user-discovery-and-profiles-profile-pages-with-user-info-follower-following-counts-follow-unfollow-button-and-a-list-of-that-user-s-posts",
+      "title": "Add user discovery and profiles: profile pages with user info, follower/following counts, follow/unfollow button, and a list of that user’s posts.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-search-feature-to-find-users-by-username-handle-or-display-name",
+      "title": "Add a simple search feature to find users by username/handle or display name.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-distinctive-visual-theme-for-the-app-and-apply-it-consistently-across-pages-typography-spacing-components-and-states-without-using-a-blue-purple-primary-palette",
+      "title": "Create a coherent, distinctive visual theme for the app and apply it consistently across pages (typography, spacing, components, and states) without using a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-core-navigation-and-page-structure-home-feed-create-post-search-notifications-mvp-and-my-profile-sections",
+      "title": "Add core navigation and page structure: Home Feed, Create Post, Search, Notifications (MVP), and My Profile sections.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-image-assets-store-them-under-frontend-public-assets-generated-and-render-them-in-the-ui-where-appropriate-logo-app-mark-default-avatar-and-empty-state-illustration",
+      "title": "Generate and include required static image assets, store them under frontend/public/assets/generated, and render them in the UI where appropriate (logo/app mark, default avatar, and empty state illustration).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-authenticated-inbox-destination-to-the-app-navigation-desktop-sidebar-and-mobile-bottom-navigation-so-signed-in-users-can-access-direct-messages",
+      "title": "Add an authenticated \"Inbox\" destination to the app navigation (desktop sidebar and mobile bottom navigation) so signed-in users can access direct messages.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-inbox-page-at-route-inbox-that-is-auth-gated-and-provides-1-a-conversation-list-of-friends-the-user-can-message-and-2-a-message-thread-view-that-supports-sending-and-viewing-messages",
+      "title": "Create an Inbox page at route \"/inbox\" that is auth-gated and provides: (1) a conversation list of friends the user can message, and (2) a message thread view that supports sending and viewing messages.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-calling-features-in-inbox-as-basic-call-invites-not-real-time-audio-video-allow-a-user-to-initiate-an-audio-or-video-call-invite-to-a-friend-from-within-the-inbox-and-allow-the-recipient-to-accept-or-decline-the-invite-with-invite-status-visible-in-the-inbox-ui",
+      "title": "Add \"calling features in inbox\" as basic call invites (not real-time audio/video): allow a user to initiate an audio or video call invite to a friend from within the Inbox, and allow the recipient to accept or decline the invite, with invite status visible in the Inbox UI.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-react-query-hooks-and-frontend-data-wiring-for-inbox-messaging-and-call-invites-using-the-existing-actor-based-query-mutation-patterns-including-cache-invalidation-so-new-messages-invites-appear-promptly-after-actions",
+      "title": "Add React Query hooks and frontend data wiring for inbox messaging and call invites using the existing actor-based query/mutation patterns, including cache invalidation so new messages/invites appear promptly after actions.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create/build a social media app (core product).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create backend data models and APIs for users, posts, and social graph, with stable persistence suitable for an MVP social media app.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add an Inbox section for direct messaging between friends, including basic calling features accessible from the inbox.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement backend data models and APIs for direct messaging between friends, where \"friends\" means two users mutually follow each other, including persistence in canister state.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Build a core social media app (profiles, posts, feed, follows, interactions)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

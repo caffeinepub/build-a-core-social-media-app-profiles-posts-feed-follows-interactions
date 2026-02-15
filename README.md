@@ -1,2 +1,3 @@
-# build-a-core-social-media-app-profiles-posts-feed-follows-interactions
-Exported from Caffeine project: Build a core social media app (profiles, posts, feed, follows, interactions)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

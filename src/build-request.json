@@ -1,0 +1,126 @@
+{
+  "kind": "build_request",
+  "title": "Add Inbox (direct messages) with basic call invites",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Add an authenticated \"Inbox\" destination to the app navigation (desktop sidebar and mobile bottom navigation) so signed-in users can access direct messages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "All okay but there are no inbox option add in inbox option for message friends. And at calling features in inbox"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When signed in, the PrimaryNav shows an \"Inbox\" item alongside existing items",
+        "When signed out, the Inbox nav item is disabled/hidden consistent with other auth-gated links",
+        "Clicking \"Inbox\" navigates to a new /inbox route without errors on both desktop and mobile layouts"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create an Inbox page at route \"/inbox\" that is auth-gated and provides: (1) a conversation list of friends the user can message, and (2) a message thread view that supports sending and viewing messages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "add in inbox option for message friends"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting /inbox while signed out shows the existing auth-required UI pattern (no crashes)",
+        "Visiting /inbox while signed in shows a left pane (or top section on small screens) listing available conversations/friends, and a thread pane for the selected conversation",
+        "User can type a message and send it; after sending, the message appears in the thread without a full page reload",
+        "The thread view shows message direction (sent vs received) and timestamps in a readable format"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement backend data models and APIs for direct messaging between friends, where \"friends\" means two users mutually follow each other, including persistence in canister state.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "message friends"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes an API to send a direct message to another principal and stores the message with sender, receiver, content, and timestamp",
+        "Backend exposes an API to list the caller’s conversations (or eligible friends with whom messaging is allowed)",
+        "Backend exposes an API to fetch messages for a specific conversation with basic pagination (e.g., offset/limit or cursor)",
+        "Sending a message is rejected if the caller and recipient are not mutual followers (friends)",
+        "All message endpoints require authentication (caller must be an authorized user)"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add \"calling features in inbox\" as basic call invites (not real-time audio/video): allow a user to initiate an audio or video call invite to a friend from within the Inbox, and allow the recipient to accept or decline the invite, with invite status visible in the Inbox UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "And at calling features in inbox"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Inbox thread UI includes two actions: \"Audio call\" and \"Video call\" for the selected friend (only enabled for friends)",
+        "Initiating a call creates a call invite record in the backend with type (audio/video), caller, callee, timestamp, and status (pending/accepted/declined/canceled/expired)",
+        "Recipient can see incoming pending call invites in Inbox and can accept or decline them",
+        "Call invite status updates are persisted and reflected in the UI after actions (using existing query/mutation patterns)",
+        "If the users are not friends, call invite creation is rejected by the backend"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add React Query hooks and frontend data wiring for inbox messaging and call invites using the existing actor-based query/mutation patterns, including cache invalidation so new messages/invites appear promptly after actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "New inbox-related hooks are added in a manner consistent with existing hooks (e.g., using useActor + useQuery/useMutation)",
+        "After sending a message, the message thread query is invalidated/refetched and shows the new message",
+        "After creating/accepting/declining a call invite, relevant inbox queries are invalidated/refetched and show updated statuses",
+        "Inbox UI shows a clear error message when a backend operation is rejected (e.g., not friends)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services)",
+    "Do not edit any files under frontend/src/components/ui or any other paths listed as immutable in SYSTEM_CONTEXT",
+    "No WebSockets/real-time chat; implement inbox updates via polling/refetching with React Query or user-triggered refresh",
+    "Use English for all user-facing text"
+  ],
+  "nonGoals": [
+    "Implementing real-time voice/video calling (VoIP/WebRTC media streams)",
+    "Push notifications for new messages/call invites",
+    "End-to-end encryption or key management",
+    "Messaging non-friends or public DMs"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

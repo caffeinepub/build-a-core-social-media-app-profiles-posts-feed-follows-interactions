@@ -1,0 +1,105 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Inbox (direct messages) with basic call invites",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Add an auth-gated Inbox destination to desktop sidebar and mobile bottom navigation that routes to /inbox.",
+      "acceptanceCriteria": [
+        "When signed in, the PrimaryNav shows an \"Inbox\" item alongside existing items",
+        "When signed out, the Inbox nav item is disabled/hidden consistent with other auth-gated links",
+        "Clicking \"Inbox\" navigates to a new /inbox route without errors on both desktop and mobile layouts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/nav/PrimaryNav.tsx",
+          "operation": "modify",
+          "description": "Add a new \"Inbox\" nav item (authRequired: true) to both desktop sidebar and mobile bottom navigation and ensure active/disabled styling matches existing items. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new /inbox route in the TanStack Router tree and import the new Inbox page so navigation works without errors. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create an auth-gated Inbox page with a conversation list and a message thread view that supports viewing and sending messages.",
+      "acceptanceCriteria": [
+        "Visiting /inbox while signed out shows the existing auth-required UI pattern (no crashes)",
+        "Visiting /inbox while signed in shows a left pane (or top section on small screens) listing available conversations/friends, and a thread pane for the selected conversation",
+        "User can type a message and send it; after sending, the message appears in the thread without a full page reload",
+        "The thread view shows message direction (sent vs received) and timestamps in a readable format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/InboxPage.tsx",
+          "operation": "create",
+          "description": "Implement the /inbox page layout with responsive split panes (conversation list + thread). Wrap authenticated content with the existing RequireAuthAction pattern, show loading/empty/error states using existing common components, and display message direction and formatted timestamps. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/inbox/ConversationList.tsx",
+          "operation": "create",
+          "description": "Create a conversation list component that renders available conversations/friends from inbox data, supports selecting a conversation, and visually indicates unread counts/last activity where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/inbox/MessageThread.tsx",
+          "operation": "create",
+          "description": "Create a thread view component that renders messages for the selected conversation (sent vs received styling), shows readable timestamps, includes a composer input, and triggers send-message actions without a full page reload. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add basic audio/video call invites in Inbox with initiate/accept/decline actions and visible invite statuses.",
+      "acceptanceCriteria": [
+        "Inbox thread UI includes two actions: \"Audio call\" and \"Video call\" for the selected friend (only enabled for friends)",
+        "Initiating a call creates a call invite record in the backend with type (audio/video), caller, callee, timestamp, and status (pending/accepted/declined/canceled/expired)",
+        "Recipient can see incoming pending call invites in Inbox and can accept or decline them",
+        "Call invite status updates are persisted and reflected in the UI after actions (using existing query/mutation patterns)",
+        "If the users are not friends, call invite creation is rejected by the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/inbox/CallInvitesPanel.tsx",
+          "operation": "create",
+          "description": "Implement UI for call invites within the Inbox/thread context: show pending invites, display status, and provide Accept/Decline actions for the recipient. Include \"Audio call\" / \"Video call\" actions for the selected conversation when allowed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/InboxPage.tsx",
+          "operation": "modify",
+          "description": "Wire call-invite UI into the Inbox page (e.g., in the thread header/panel), ensuring actions are only enabled when the selected participant is eligible, and invite status updates are visible after actions. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add React Query hooks for inbox messaging and call invites using the existing actor-based patterns, including polling and cache invalidation with clear error messaging.",
+      "acceptanceCriteria": [
+        "New inbox-related hooks are added in a manner consistent with existing hooks (e.g., using useActor + useQuery/useMutation)",
+        "After sending a message, the message thread query is invalidated/refetched and shows the new message",
+        "After creating/accepting/declining a call invite, relevant inbox queries are invalidated/refetched and show updated statuses",
+        "Inbox UI shows a clear error message when a backend operation is rejected (e.g., not friends)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useInbox.ts",
+          "operation": "create",
+          "description": "Add actor-based React Query hooks for: fetching inbox/conversation list, fetching messages for a selected conversation (with polling/refetch per constraints), sending messages, fetching call invites, initiating calls, and accepting/declining calls; implement cache keys and invalidate/refetch after mutations; surface backend rejection errors for UI consumption. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/InboxPage.tsx",
+          "operation": "modify",
+          "description": "Integrate the new inbox hooks into the UI (including polling/refetch), and render clear error states/messages (e.g., using InlineError/ErrorState) when mutations are rejected. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update frontend backend type definitions to include any new/adjusted inbox-related backend capabilities required by the Inbox UI (e.g., conversation message retrieval with pagination and any call-invite status variants) so hooks can be typed consistently. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

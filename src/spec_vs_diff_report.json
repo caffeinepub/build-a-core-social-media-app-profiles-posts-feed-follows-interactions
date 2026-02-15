@@ -1,0 +1,59 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T12:35:30.694Z",
+  "summary": "Diff adds an auth-gated Inbox route with navigation entry, inbox UI components (conversation list, message thread, call invite controls), and React Query hooks for messaging/call invites. Backend adds new DM/call types and migration scaffolding, but key backend API behaviors (pagination, friend enforcement, full message thread retrieval) and full call invite status model are not fully evidenced in the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Backend exposes an API to fetch messages for a specific conversation with basic pagination (e.g., offset/limit or cursor).",
+      "reason": "Frontend hook `useGetMessages` does not call a paginated backend endpoint; it calls `actor.getInboxForUser()` and derives messages from `lastMessage`, which is not a paginated per-conversation fetch. The backend diff excerpt does not show any paginated message-fetch API.",
+      "evidence": [
+        "frontend/src/hooks/useInbox.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Backend exposes an API to list the caller’s conversations (or eligible friends with whom messaging is allowed).",
+      "reason": "Frontend derives friends by repeatedly calling `actor.getFollowData(...)` for each following user, rather than calling a backend “list conversations/eligible friends” API. The backend diff excerpt does not show a dedicated conversations-list API.",
+      "evidence": [
+        "frontend/src/hooks/useInbox.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Call invite status supports pending/accepted/declined/canceled/expired and status updates are persisted.",
+      "reason": "Backend `CallStatus` in the diff only includes `#pending`, `#accepted`, `#declined`. There is no evidence of `#canceled` or `#expired` statuses being modeled or persisted.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a Motoko migration module and wired actor upgrade migration via `(with migration = Migration.run)`.",
+      "reason": "BuildRequest did not request adding a migration system/module; it only constrained backend to a single Motoko actor file (and did not mention stable upgrade migrations).",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/inbox/CallInvitesPanel.tsx",
+    "frontend/src/components/inbox/ConversationList.tsx",
+    "frontend/src/components/inbox/MessageThread.tsx",
+    "frontend/src/components/nav/PrimaryNav.tsx",
+    "frontend/src/hooks/useInbox.ts",
+    "frontend/src/pages/InboxPage.tsx",
+    "project_state.json"
+  ]
+}

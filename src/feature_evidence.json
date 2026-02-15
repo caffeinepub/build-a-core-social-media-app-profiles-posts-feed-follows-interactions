@@ -1,0 +1,86 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-authenticated-inbox-destination-to-the-app-navigation-desktop-sidebar-and-mobile-bottom-navigation-so-signed-in-users-can-access-direct-messages",
+      "featureTitle": "Add an authenticated \"Inbox\" destination to the app navigation (desktop sidebar and mobile bottom navigation) so signed-in users can access direct messages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/nav/PrimaryNav.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-inbox-page-at-route-inbox-that-is-auth-gated-and-provides-1-a-conversation-list-of-friends-the-user-can-message-and-2-a-message-thread-view-that-supports-sending-and-viewing-messages",
+      "featureTitle": "Create an Inbox page at route \"/inbox\" that is auth-gated and provides: (1) a conversation list of friends the user can message, and (2) a message thread view that supports sending and viewing messages.",
+      "files": [
+        "frontend/src/components/inbox/ConversationList.tsx",
+        "frontend/src/components/inbox/MessageThread.tsx",
+        "frontend/src/pages/InboxPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-calling-features-in-inbox-as-basic-call-invites-not-real-time-audio-video-allow-a-user-to-initiate-an-audio-or-video-call-invite-to-a-friend-from-within-the-inbox-and-allow-the-recipient-to-accept-or-decline-the-invite-with-invite-status-visible-in-the-inbox-ui",
+      "featureTitle": "Add \"calling features in inbox\" as basic call invites (not real-time audio/video): allow a user to initiate an audio or video call invite to a friend from within the Inbox, and allow the recipient to accept or decline the invite, with invite status visible in the Inbox UI.",
+      "files": [
+        "frontend/src/components/inbox/CallInvitesPanel.tsx",
+        "frontend/src/pages/InboxPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-react-query-hooks-and-frontend-data-wiring-for-inbox-messaging-and-call-invites-using-the-existing-actor-based-query-mutation-patterns-including-cache-invalidation-so-new-messages-invites-appear-promptly-after-actions",
+      "featureTitle": "Add React Query hooks and frontend data wiring for inbox messaging and call invites using the existing actor-based query/mutation patterns, including cache invalidation so new messages/invites appear promptly after actions.",
+      "files": [
+        "frontend/src/hooks/useInbox.ts",
+        "frontend/src/pages/InboxPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
